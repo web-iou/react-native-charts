@@ -2,14 +2,14 @@
   "name": "@see_you/react-native-charts-wrapper",
   "repository": {
     "type": "git",
-    "url": "https://github.com/web-iou/react-native-charts-wrapper.git"
+    "url": "https://github.com/web-iou/react-native-charts.git"
   },
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "A react-native charts support both android and iOS.",
   "author": "chenxiang",
   "license": "MIT",
   "nativePackage": true,
-  "homepage": "https://github.com/web-iou/react-native-charts-wrapper",
+  "homepage": "https://github.com/web-iou/react-native-charts",
   "keywords": [
     "react native",
     "chart",
