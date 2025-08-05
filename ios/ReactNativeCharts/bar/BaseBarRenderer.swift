@@ -15,7 +15,6 @@ class BaseBarRenderer: BarChartRenderer {
     override func prepareBarHighlight(x: Double, y1: Double, y2: Double, barWidthHalf: Double, trans: Transformer, rect: inout CGRect) {
         transformer = trans
         guard let barData = dataProvider?.barData else { return  }
-        let chart=dataProvider as? BarChartView
         let barCountInGroup = barData.dataSetCount
         let groupIndex = Int(x)
         
@@ -23,7 +22,6 @@ class BaseBarRenderer: BarChartRenderer {
         let groupCenterX = CGFloat(groupIndex) + barCenterX
         
         let highlightBarWidthHalf = barWidthHalf * CGFloat(barCountInGroup)
-        
         if barCountInGroup > 1 {
             super.prepareBarHighlight(x: groupCenterX, y1: dataProvider?.chartYMax ?? 0, y2: y2, barWidthHalf: highlightBarWidthHalf, trans: trans,rect: &rect)
         } else {
@@ -31,6 +29,22 @@ class BaseBarRenderer: BarChartRenderer {
         }
     }
     override func drawDataSet(context: CGContext, dataSet: any BarChartDataSetProtocol, index: Int) {
-      super.drawDataSet(context: context, dataSet: dataSet, index: index)
+        super.drawDataSet(context: context, dataSet: dataSet, index: index)
+    }
+    open override func setHighlightDrawPos(highlight high: Highlight, barRect: CGRect) {
+        guard let transformer = transformer else {
+            super.setHighlightDrawPos(highlight: high, barRect: barRect)
+            return
+        }
+        let barWidthHalf = dataProvider?.barData?.barWidth ?? 0 / 2.0
+        let x = high.x
+        var rect = CGRect(
+            x: x - barWidthHalf,
+            y: high.y,
+            width: barWidthHalf * 2,
+            height: 0
+        )
+        transformer.rectValueToPixel(&rect, phaseY: animator.phaseY)
+        super.setHighlightDrawPos(highlight: high, barRect: rect)
     }
 }
